@@ -414,6 +414,24 @@
       .publication-stop h2 { margin: 0; font: 400 clamp(2rem, 4vw, 3.6rem)/1.06 var(--serif); letter-spacing: -.045em; }
       .publication-stop span { font: 1rem/1.5 var(--sans); text-decoration: underline; text-underline-offset: .24em; }
       .publication-stop a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+      .cv-download {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: .35em;
+        padding: .65rem 1rem;
+        margin-top: .9rem;
+        border: 1px solid currentColor;
+        border-radius: .22rem;
+        color: inherit;
+        font: 600 1rem/1.35 Arial, sans-serif;
+        text-decoration: none;
+      }
+      .cv-download span { font-size: .83em; font-weight: 400; }
+      .cv-download:hover { text-decoration: underline; text-underline-offset: .18em; }
+      .cv-download:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
     </style>
   <link rel="stylesheet" href="assets/pronunciation/player.css">
   <script src="assets/pronunciation/player.js" defer></script>
@@ -448,6 +466,7 @@
               <span role="status"></span>
             </div>
           </div>
+        <a class="cv-download" href="assets/cv/Nigel-Patch-Research-CV.pdf" download>Download research CV <span>(PDF, 2 pages)</span></a>
         <div class="orb" aria-hidden="true"></div>
       </section>
       <section class="intro">
