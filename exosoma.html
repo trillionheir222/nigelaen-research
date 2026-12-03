@@ -36,8 +36,8 @@
     .listen[hidden] {display:none}
     .audio-note {margin:0;font-size:.85rem;color:var(--purple)}
     .audio-note:empty {display:none}
-    .marks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem);margin:0}
-    .marks figure {margin:0}
+    .signature {margin:0; width:100%; max-width:38rem; justify-self:center}
+    .companion {margin:1.4rem 0 0; width:min(13.1rem,50%)}
     .mark {width:100%;height:auto;aspect-ratio:19/16;object-fit:contain;display:block;border:1px solid var(--line)}
     figcaption {margin-top:.45rem;font:.82rem/1.4 "Courier New",monospace}
     .naming {border-top:1px solid var(--line)}
@@ -54,7 +54,7 @@
     @media(max-width: 690px) {
       .identity, .study .wrap, .naming .wrap {grid-template-columns: 1fr}
       .identity {gap: 1.2rem}
-      .marks {max-width:28rem}
+      .signature {max-width:32rem}
     }
   </style>
 </head>
@@ -75,20 +75,19 @@
         <p class="lead">Exosoma is Nigel Patch’s research into how people use devices worn on the body to work with the computers around them.</p>
         <p>The formal name, <em>Exosoma</em>, brings together <em>exo</em>, meaning “outside,” and <em>soma</em>, meaning “body.” Patch uses it for a simple idea. A device on your body can let you notice something happening elsewhere and act on it from where you stand.</p>
       </div>
-      <div class="marks" role="group" aria-label="Two forms of the Exosoma XS monogram">
-        <figure>
+      <figure class="signature">
           <img class="mark" src="assets/exosoma/calligraphic-xs.webp" width="608" height="512" alt="Fluid purple X and S joined into one sweeping mark on a light field.">
           <figcaption>Calligraphic form</figcaption>
         </figure>
-        <figure>
-          <img class="mark" src="assets/exosoma/geometric-xs.webp" width="218" height="184" alt="Angular purple X joined to a curved S on a dark field.">
-          <figcaption>Geometric form</figcaption>
-        </figure>
-      </div>
     </section>
     <section class="naming" aria-labelledby="naming-title">
       <div class="wrap">
-        <div><p class="label">Name and monogram</p><h2 id="naming-title">Why the X and S meet</h2></div>
+        <div><p class="label">Name and monogram</p><h2 id="naming-title">Why the X and S meet</h2>
+          <figure class="companion">
+          <img class="mark" src="assets/exosoma/geometric-xs.webp" width="218" height="184" alt="Angular purple X joined to a curved S on a dark field.">
+          <figcaption>Geometric form</figcaption>
+        </figure>
+        </div>
         <div>
           <p><strong>Exoma</strong> is the spoken nickname. If the spelling brings <em>eczema</em> to mind, listen for the crisp <em>ks</em> and the long <em>o</em> in “Eks-oma.” In the written name <strong>EΞOMA</strong>, the three horizontal strokes form the uppercase Greek letter xi (Ξ), which stands for the <em>ks</em> sound.</p>
           <p>For a reader who knows English but hasn’t learned Greek, those three strokes offer little clue to the sound. Patch’s Nigelæn approach was to start with his own handwriting and join an X and an S into a single sign, or <em>ligature</em>. Set beside EΞOMA, the familiar letters give the reader a way into the name.</p>

@@ -22,6 +22,10 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter
 @media(max-width:700px){.hero,.section{padding:52px 24px}.hero{min-height:auto}.head{padding:15px 24px}nav{gap:15px}nav a:last-child{display:none}.hero h1{margin-top:38px}.split,.claims{grid-template-columns:1fr}.snapshot{margin-top:44px}.flow{grid-template-columns:1fr 1fr}.orbit{display:none}.closing .inner{display:block}.button{margin-top:24px}.pull{padding:28px}}
 @media(max-width:460px){.snapshot,.flow{grid-template-columns:1fr}.snapshot article,.flow article{min-height:0}.hero-subtitle{font-size:1.8rem}.lede{font-size:17px}footer .inner{display:block}footer span{display:block;margin-top:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.project-identity{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:clamp(1.4rem,4vw,3rem) 0}
+.project-identity h1{margin:0;font-size:clamp(3.25rem,10.6vw,9.5rem)}
+.project-identity img{display:block;width:clamp(4.2rem,15.3vw,12rem);height:auto;flex:none}
+@media(max-width:360px){.project-identity{gap:.45rem}.project-identity h1{font-size:clamp(2.9rem,14vw,3.2rem)}.project-identity img{width:3.25rem}}
 </style>
 </head>
 <body>
@@ -33,7 +37,10 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter
 <main id="main">
 <section class="hero"><div class="inner">
 <div class="eyebrow"><span>Computing &amp; engineering · Nigel Patch</span><span class="status">Implemented FPGA reference design</span></div>
-<h1>Prismæon<sup>™</sup></h1>
+<div class="project-identity">
+  <h1>Prismæon<sup>™</sup></h1>
+  <img src="assets/prismaeon/symbol.webp" width="620" height="608" alt="Prismæon symbol, a continuous three-lobed loop in cyan, blue and violet.">
+</div>
 <p class="hero-subtitle">Making consequential compute operations explicit, bounded, and reviewable.</p>
 <p class="lede">Prismæon is a governed adaptive-compute architecture for hardware-controlled and heterogeneous workloads, developed by Nigel Patch through Prismaeon Inc. It makes the boundary around an important operation more explicit: what was authorized, what executed, what completed, and what evidence supports acceptance.</p>
 <div class="jump" aria-label="On this page"><a href="#problem">The problem</a><a href="#lifecycle">How it works</a><a href="#evidence">Physical evidence</a><a href="#boundaries">Claim boundaries</a><a href="#next">Next stage</a></div>
