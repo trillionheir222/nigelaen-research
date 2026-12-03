@@ -35,3 +35,7 @@
 }
 .name-readings .reading-note { margin: .35rem 0 0; font: .95rem/1.5 Arial,sans-serif; color: #494451; }
 .name-reading [role="status"]:empty { display: none; }
+.name-readings.on-dark .name-reading { color: inherit; }
+.name-readings.on-dark .listen-name { color: inherit; border-color: currentColor; }
+.name-readings.on-dark .listen-name:hover { background: #ffffff1c; }
+.name-readings.on-dark .listen-name:focus-visible { outline-color: currentColor; }
