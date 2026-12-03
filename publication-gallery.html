@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse seven books by Nigel Patch. Read the two Zenodo monographs, find the five TVFT paperbacks in reading order, and copy a citation for each edition.">
+  <title>Publication Gallery · Nigel Patch (Nigelæn)</title>
+  <link rel="stylesheet" href="assets/pronunciation/player.css"><script src="assets/pronunciation/player.js" defer></script>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f6f3ea; --ink: #18231f; --muted: #48554f; --rule: #babfb1; --accent: #d7fb64;
+  --serif: Georgia, "Times New Roman", serif; --sans: Arial, sans-serif; --mono: "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1.05rem/1.55 var(--sans); }
+h1,h2,h3,p,figure { margin: 0; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -.042em; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #674aaa; outline-offset: 4px; }
+.wrap { width: min(90%, 73rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -8rem; background: var(--accent); color: var(--ink); padding: .7rem; z-index: 1; }
+.skip:focus { top: .5rem; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.5rem; padding-block: .65rem; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; font: 700 .8rem/1.25 var(--mono); text-decoration: none; letter-spacing: .055em; }
+.brand b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid; border-radius: 50%; font: italic 1.65rem var(--serif); }
+.bar nav,.jump,.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.15rem; }
+.bar nav a,.jump a,.actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.bar nav,.jump { font-size: .94rem; }
+header { border-bottom: 1px solid var(--rule); }
+.mast { background: #202e2a; color: #f6f3ea; }
+.mast .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.2rem 5vw; align-items: end; padding-block: clamp(2.5rem,6vw,5.5rem); }
+h1 { font-size: clamp(3.6rem,8vw,7rem); }
+h1 em { color: var(--accent); }
+.mast p { max-width: 38ch; font: clamp(1.25rem,2.2vw,1.7rem)/1.35 var(--serif); }
+.jump { margin-top: .85rem; color: var(--accent); }
+.shelf { padding-block: clamp(2.2rem,5vw,4.5rem); }
+.shelf + .shelf { border-top: 1px solid var(--rule); }
+.intro { display: flex; gap: 1rem 3rem; justify-content: space-between; align-items: end; margin-bottom: 1.5rem; }
+.intro h2 { font-size: clamp(2.35rem,5vw,4.6rem); }
+.intro p { max-width: 47ch; font-size: 1rem; color: var(--muted); }
+.intro a { display: inline-block; margin-top: .45rem; }
+.book { display: grid; grid-template-columns: minmax(12.5rem, .8fr) minmax(0, 2fr); gap: 1rem clamp(1.5rem,5vw,4.8rem); border-top: 1px solid var(--rule); padding-block: clamp(1.45rem,3.3vw,2.75rem); align-items: start; }
+.book figure { margin: 0; max-width: 22rem; }
+.cover-field { background: #dfdfd3; padding: clamp(.8rem,2vw,1.8rem); display: grid; place-items: center; }
+.book.mello .cover-field { background: #dce0ea; }
+.book.tvft .cover-field { background: #e4dfd2; }
+.cover-field a { display: block; }
+.cover-field img { display: block; height: auto; max-width: 100%; margin: auto; width: min(100%, 14rem); box-shadow: 2px 5px 9px #17201e30; }
+.cover-caption { font-size: .86rem; color: var(--muted); margin-top: .45rem; }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
+.kind { font: .85rem/1.4 var(--mono); color: var(--muted); margin-bottom: .6rem; }
+.book h3 { font-size: clamp(1.9rem,3.3vw,3.25rem); max-width: 28ch; }
+.subtitle { margin-top: .6rem; max-width: 50ch; font: italic 1.25rem/1.35 var(--serif); }
+.blurb { margin-top: .9rem; max-width: 61ch; }
+.facts { margin: 1.05rem 0 .5rem; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; color: var(--muted); font-size: .94rem; }
+.actions { gap: .3rem 1rem; }
+.primary { border-radius: .2rem; padding: .45rem .9rem; color: var(--paper); background: var(--ink); text-decoration: none; }
+.primary:hover { background: #35463d; }
+details { margin: .65rem 0 0; max-width: 60ch; }
+summary { cursor: pointer; padding-block: .55rem; font-size: .97rem; }
+.cite { border-left: 2px solid #818d79; padding: .55rem 1rem; }
+.citation { font: 1.04rem/1.45 var(--serif); overflow-wrap: anywhere; }
+button { border: 1px solid var(--muted); background: var(--paper); color: var(--ink); cursor: pointer; min-height: 44px; padding: .35rem .85rem; font: inherit; }
+.copy { margin-top: .7rem; }
+.feedback { margin-left: .7rem; font-size: .9rem; }
+.name-readings { margin: .4rem 0; }
+dialog { border: 1px solid var(--rule); padding: 1rem; max-height: 94dvh; width: min(96vw,42rem); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: #14201dee; }
+.dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .7rem; }
+.dialog-bar h2 { font-size: 1.4rem; }
+dialog img { display: block; width: auto; max-width: 100%; height: auto; margin: auto; }
+.dialog-full { display: inline-block; margin: .7rem 0 .1rem; }
+footer { border-top: 1px solid var(--rule); }
+footer .bar { color: var(--muted); }
+[hidden] { display: none !important; }
+@media(max-width:48rem) {
+  .mast .wrap { grid-template-columns: 1fr; }
+  .intro { display: block; }
+  .intro p { margin-top: .6rem; }
+  .book { grid-template-columns: minmax(8rem,.74fr) minmax(0,1.6fr); gap: 1rem; }
+}
+@media(max-width:34rem) {
+  .book { grid-template-columns: minmax(0,1fr); }
+  .book figure { max-width: 100%; }
+  .cover-field { padding: .9rem; }
+  .cover-field img { max-height: 15rem; max-width: min(100%,15rem); width: auto; height: auto; }
+  .jump { gap: .1rem 1rem; }
+}
+@media print { .mast { background: white; color: black; } h1 em { color: black; } .bar nav,.jump,.back,dialog,button { display: none; } .book { break-inside: avoid; } }
+  </style></head><body>
+  <a class="skip" href="#main">Skip to publications</a>
+  <header><div class="wrap bar"><a class="brand" href="index.html"><b aria-hidden="true">N</b> NIGELÆN RESEARCH</a><nav aria-label="Portfolio"><a href="index.html#programs">Research index</a><a href="research-release-board.html">Release board</a><a href="about-timeline.html">About Nigel</a></nav></div></header>
+  <main id="main">
+    <section class="mast"><div class="wrap"><h1>Publication<br><em>Gallery</em></h1><div><p>Seven books by Nigel Patch. Read the monographs on Zenodo or explore the five paperbacks that make up Time-Void Field Theory.</p><nav class="jump" aria-label="Browse publications"><a href="#monographs">Zenodo monographs</a><a href="#tvft">TVFT paperbacks</a></nav></div></div></section>
+    <section class="wrap shelf" id="monographs" aria-labelledby="monographs-title"><div class="intro"><h2 id="monographs-title">Zenodo monographs</h2></div>
+      <article class="book grammar" id="grammar" aria-labelledby="title-grammar">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/grammar.webp" aria-label="Open the front cover of The Grammar of Emergence"><img src="assets/publications/grammar.webp" width="601" height="850" fetchpriority="high" decoding="async" alt="Front cover of The Grammar of Emergence"></a></div>
+        </figure>
+        <div>
+          <p class="kind">Illustrated research atlas</p>
+          <h3 id="title-grammar">The Grammar of Emergence</h3>
+          <p class="subtitle">Organizational Primitives, Emergent Structures, and Meta-Architectures Across Domains</p>
+          <p class="blurb">How can a cell and an institution both use feedback? Patch’s charts give readers a way to compare what a system does, the structures that emerge, and the larger arrangements that organize them.</p>
+          <p class="facts"><span>Zenodo · 12 November 2026</span><span>First Research Edition</span><span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Monograph license · CC BY-NC-ND 4.0</a></span></p>
+          <div class="actions"><a class="primary" href="https://doi.org/10.5281/zenodo.24192876">Read on Zenodo</a><a href="grammar-of-emergence.html">Explore the charts and reading keys</a></div>
+          <details><summary>Cite this monograph</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). The Grammar of Emergence: Organizational Primitives, Emergent Structures, and Meta-Architectures Across Domains (First Research Edition). Zenodo. https://doi.org/10.5281/zenodo.24192876</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+      <article class="book mello" id="mello" aria-labelledby="title-mello">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/mello.webp" aria-label="Open the front cover of Mellophanerognosis and the Mellognostic Engram"><img src="assets/publications/mello.webp" width="640" height="960" loading="lazy" decoding="async" alt="Mellophanerognosis and the Mellognostic Engram by Nigel Patch (Nigelæn). Fine lines branch from a single red point across translucent pages."></a></div>
+          <figcaption class="cover-caption">Cover created for this gallery.</figcaption>
+        </figure>
+        <div>
+          <p class="kind">Theoretical monograph</p>
+          <h3 id="title-mello">Mellophanerognosis and the Mellognostic Engram</h3>
+          <p class="subtitle">The Epistemics of Reasoning From Possible Futures</p>
+          <p class="blurb">Imagine a possible outcome and change your plans. When the outcome arrives, how do you tell what you anticipated from what your action helped cause? Patch follows that question from the first inference to the memory it leaves behind.</p>
+          <p class="facts"><span>Zenodo · 7 November 2026</span><span>First Edition</span><span><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Monograph license · CC BY-NC-ND 4.0</a></span></p>
+          <div class="actions"><a class="primary" href="https://doi.org/10.5281/zenodo.24035234">Read on Zenodo</a><a href="mellophanerognosis.html">See the illustrated explanation</a></div>
+          <details><summary>Cite this monograph</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). Mellophanerognosis and the Mellognostic Engram: The Epistemics of Reasoning From Possible Futures (First Edition). Zenodo. https://doi.org/10.5281/zenodo.24035234</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+          <details><summary>Hear the title terms</summary><div class="name-readings" role="group" aria-label="Pronunciations of the title terms">
+    <div class="name-reading">
+      <span><strong>Mellophanerognosis</strong> · <span>mel-oh-fan-eh-roh-NOH-sis</span></span>
+      <button type="button" class="listen-name" aria-label="Hear Mellophanerognosis pronounced mel-oh-fan-eh-roh-NOH-sis" hidden>Hear the name</button>
+      <audio preload="none" src="assets/pronunciation/mellophanerognosis.wav"></audio>
+      <noscript><a href="assets/pronunciation/mellophanerognosis.wav">Listen to Mellophanerognosis</a></noscript>
+      <span role="status"></span>
+    </div>
+    <div class="name-reading">
+      <span><strong>Mellognostic Engram</strong> · <span>mel-oh-NOS-tik EN-gram</span></span>
+      <button type="button" class="listen-name" aria-label="Hear Mellognostic Engram pronounced mel-oh-NOS-tik EN-gram" hidden>Hear the name</button>
+      <audio preload="none" src="assets/pronunciation/mellognostic-engram.wav"></audio>
+      <noscript><a href="assets/pronunciation/mellognostic-engram.wav">Listen to Mellognostic Engram</a></noscript>
+      <span role="status"></span>
+    </div>
+  </div></details>
+        </div>
+      </article>
+    </section>
+    <section class="wrap shelf" id="tvft" aria-labelledby="tvft-title"><div class="intro"><h2 id="tvft-title">Time-Void<br>Field Theory</h2><p>Five paperbacks collect fourteen volumes of Patch’s proposed theory. Begin with Book I, Part One for its physical premise. The editions below follow the series in order.<br><a href="tvft.html">Explore the theory and its research status</a></p></div>
+      <article class="book tvft" id="tvft-1a" aria-labelledby="title-tvft-1a">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/tvft-1a.webp" aria-label="Open the front cover of Book I · Part One: Foundations of the Unified Potential Field"><img src="assets/publications/tvft-1a.webp" width="510" height="764" loading="lazy" decoding="async" alt="Front cover of Book I · Part One: Foundations of the Unified Potential Field"></a></div>
+          <figcaption><a class="back" href="assets/publications/tvft-1a-back.webp" data-edition="Book I · Part One" aria-label="View back cover of Book I · Part One">View back cover</a></figcaption>
+        </figure>
+        <div>
+          <p class="kind">Book I · Part One · Volumes 1–3</p>
+          <h3 id="title-tvft-1a">Foundations of the Unified Potential Field</h3>
+          <p class="blurb">Start here for the proposed temporal source, the fields derived from it, and the route the theory takes from those fields toward matter.</p>
+          <p class="facts"><span>Independently published · 10 June 2026</span><span>Paperback · ISBN 9798199083430</span></p>
+          <div class="actions"><a class="primary" href="https://www.amazon.com/dp/B0H4XN9GMM">View paperback on Amazon</a></div>
+          <details><summary>Cite this edition</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). TVFT: Time-Void Field Theory: A Theory of Everything. Book I, Part One: Foundations of the Unified Potential Field (Volumes 1–3). Independently published. ISBN 9798199083430.</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+      <article class="book tvft" id="tvft-1b" aria-labelledby="title-tvft-1b">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/tvft-1b.webp" aria-label="Open the front cover of Book I · Part Two: Matrix and Operator Derivations, Relativistic Sharpening, and Terminal Closure"><img src="assets/publications/tvft-1b.webp" width="510" height="764" loading="lazy" decoding="async" alt="Front cover of Book I · Part Two: Matrix and Operator Derivations, Relativistic Sharpening, and Terminal Closure"></a></div>
+          <figcaption><a class="back" href="assets/publications/tvft-1b-back.webp" data-edition="Book I · Part Two" aria-label="View back cover of Book I · Part Two">View back cover</a></figcaption>
+        </figure>
+        <div>
+          <p class="kind">Book I · Part Two · Volumes 4–6</p>
+          <h3 id="title-tvft-1b">Matrix and Operator Derivations, Relativistic Sharpening, and Terminal Closure</h3>
+          <p class="blurb">Follow the move from a proposed physical picture to matrices and operators, then to questions about how the construction behaves under relativity.</p>
+          <p class="facts"><span>Independently published · 10 June 2026</span><span>Paperback · ISBN 9798180530073</span></p>
+          <div class="actions"><a class="primary" href="https://www.amazon.com/dp/B0H4XM28G8">View paperback on Amazon</a></div>
+          <details><summary>Cite this edition</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). TVFT: Time-Void Field Theory: A Theory of Everything. Book I, Part Two: Matrix and Operator Derivations, Relativistic Sharpening, and Terminal Closure (Volumes 4–6). Independently published. ISBN 9798180530073.</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+      <article class="book tvft" id="tvft-2a" aria-labelledby="title-tvft-2a">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/tvft-2a.webp" aria-label="Open the front cover of Book II · Part One: Potential, Phase, Gauge Sectors, and Matter-Bearing Persistence"><img src="assets/publications/tvft-2a.webp" width="510" height="764" loading="lazy" decoding="async" alt="Front cover of Book II · Part One: Potential, Phase, Gauge Sectors, and Matter-Bearing Persistence"></a></div>
+          <figcaption><a class="back" href="assets/publications/tvft-2a-back.webp" data-edition="Book II · Part One" aria-label="View back cover of Book II · Part One">View back cover</a></figcaption>
+        </figure>
+        <div>
+          <p class="kind">Book II · Part One · Volumes 7–8</p>
+          <h3 id="title-tvft-2a">Potential, Phase, Gauge Sectors, and Matter-Bearing Persistence</h3>
+          <p class="blurb">Trace the chain from potential to action, phase, and interference. This part asks where the proposal can recover familiar physics and how structures associated with matter might persist.</p>
+          <p class="facts"><span>Independently published · 10 June 2026</span><span>Paperback · ISBN 9798180808448</span></p>
+          <div class="actions"><a class="primary" href="https://www.amazon.com/dp/B0H4XYDV93">View paperback on Amazon</a></div>
+          <details><summary>Cite this edition</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). TVFT: Time-Void Field Theory: A Theory of Everything. Book II, Part One: Potential, Phase, Gauge Sectors, and Matter-Bearing Persistence (Volumes 7–8). Independently published. ISBN 9798180808448.</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+      <article class="book tvft" id="tvft-2b" aria-labelledby="title-tvft-2b">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/tvft-2b.webp" aria-label="Open the front cover of Book II · Part Two: Vacuum Entanglement, Emergent Geometry, Planck-Boundary Structure, and Collapse-History Dynamics"><img src="assets/publications/tvft-2b.webp" width="510" height="764" loading="lazy" decoding="async" alt="Front cover of Book II · Part Two: Vacuum Entanglement, Emergent Geometry, Planck-Boundary Structure, and Collapse-History Dynamics"></a></div>
+          <figcaption><a class="back" href="assets/publications/tvft-2b-back.webp" data-edition="Book II · Part Two" aria-label="View back cover of Book II · Part Two">View back cover</a></figcaption>
+        </figure>
+        <div>
+          <p class="kind">Book II · Part Two · Volumes 9–11</p>
+          <h3 id="title-tvft-2b">Vacuum Entanglement, Emergent Geometry, Planck-Boundary Structure, and Collapse-History Dynamics</h3>
+          <p class="blurb">Explore whether vacuum correlations could give rise to an effective geometry, and how an observable might carry a record of earlier collapse events.</p>
+          <p class="facts"><span>Independently published · 10 June 2026</span><span>Paperback · ISBN 9798180838933</span></p>
+          <div class="actions"><a class="primary" href="https://www.amazon.com/dp/B0H4XBTD6H">View paperback on Amazon</a></div>
+          <details><summary>Cite this edition</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). TVFT: Time-Void Field Theory: A Theory of Everything. Book II, Part Two: Vacuum Entanglement, Emergent Geometry, Planck-Boundary Structure, and Collapse-History Dynamics (Volumes 9–11). Independently published. ISBN 9798180838933.</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+      <article class="book tvft" id="tvft-2c" aria-labelledby="title-tvft-2c">
+        <figure>
+          <div class="cover-field"><a href="assets/publications/tvft-2c.webp" aria-label="Open the front cover of Book II · Part Three: Quantum Error Correction, Sector Leakage, Boundary Signatures, and Cosmological Closure"><img src="assets/publications/tvft-2c.webp" width="510" height="764" loading="lazy" decoding="async" alt="Front cover of Book II · Part Three: Quantum Error Correction, Sector Leakage, Boundary Signatures, and Cosmological Closure"></a></div>
+          <figcaption><a class="back" href="assets/publications/tvft-2c-back.webp" data-edition="Book II · Part Three" aria-label="View back cover of Book II · Part Three">View back cover</a></figcaption>
+        </figure>
+        <div>
+          <p class="kind">Book II · Part Three · Volumes 12–14</p>
+          <h3 id="title-tvft-2c">Quantum Error Correction, Sector Leakage, Boundary Signatures, and Cosmological Closure</h3>
+          <p class="blurb">The final part asks what patterns could distinguish the proposal from alternatives. It brings error correction, boundary information, and possible cosmological signatures into the comparison.</p>
+          <p class="facts"><span>Independently published · 10 June 2026</span><span>Paperback · ISBN 9798180849458</span></p>
+          <div class="actions"><a class="primary" href="https://www.amazon.com/dp/B0H4XN5JJL">View paperback on Amazon</a></div>
+          <details><summary>Cite this edition</summary><div class="cite">
+            <p class="citation">Patch, N. (2026). TVFT: Time-Void Field Theory: A Theory of Everything. Book II, Part Three: Quantum Error Correction, Sector Leakage, Boundary Signatures, and Cosmological Closure (Volumes 12–14). Independently published. ISBN 9798180849458.</p>
+            <button class="copy" type="button" hidden>Copy citation</button><span class="feedback" role="status"></span>
+          </div></details>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><span>© 2026 Nigel Patch · Nigelæn Research</span><nav aria-label="Further reading"><a href="https://orcid.org/0009-0003-1812-0895">Author’s ORCID record</a><a href="index.html#programs">Research index</a></nav></div></footer>
+  <dialog id="cover-viewer" aria-labelledby="back-title"><div class="dialog-bar"><h2 id="back-title">Back cover</h2><button type="button" autofocus>Close</button></div><img alt=""><a class="dialog-full" href="#cover-viewer">Open full-size image</a></dialog>
+  <script>
+    for (const button of document.querySelectorAll('.copy')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const text = button.parentElement.querySelector('.citation');
+        const notice = button.nextElementSibling;
+        try {
+          await navigator.clipboard.writeText(text.textContent);
+          notice.textContent = 'Citation copied.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          notice.textContent = 'Citation selected. Use your device’s Copy command.';
+        }
+      });
+    }
+    const viewer = document.getElementById('cover-viewer');
+    if (typeof viewer.showModal === 'function') {
+      for (const link of document.querySelectorAll('.back')) {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const title = link.dataset.edition + ' · Back cover';
+          const image = viewer.querySelector('img');
+          viewer.querySelector('h2').textContent = title;
+          viewer.querySelector('.dialog-full').href = link.href;
+          image.src = link.href;
+          image.alt = 'TVFT, ' + title;
+          viewer.showModal();
+          viewer.scrollTop = 0;
+        });
+      }
+      viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    }
+  </script>
+</body></html>

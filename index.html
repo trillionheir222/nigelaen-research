@@ -396,6 +396,24 @@
         }
       }
           .hero .name-readings { position: relative; z-index: 1; }
+      .publication-stop {
+        padding: .2rem max(6vw, 25px);
+        background: var(--lime);
+        border-block: 1px solid var(--ink);
+      }
+      .publication-stop a {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: .25rem 2rem;
+        padding: clamp(1.2rem, 3vw, 2.2rem) 0;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .publication-stop h2 { margin: 0; font: 400 clamp(2rem, 4vw, 3.6rem)/1.06 var(--serif); letter-spacing: -.045em; }
+      .publication-stop span { font: 1rem/1.5 var(--sans); text-decoration: underline; text-underline-offset: .24em; }
+      .publication-stop a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
     </style>
   <link rel="stylesheet" href="assets/pronunciation/player.css">
   <script src="assets/pronunciation/player.js" defer></script>
@@ -407,7 +425,7 @@
         ><b>N</b><span>NIGELÆN<br />RESEARCH</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="#publications">Publications</a><a href="#programs">Programs</a
+        <a href="publication-gallery.html">Publications</a><a href="#programs">Programs</a
         ><a href="research-release-board.html">Release board</a
         ><a href="#engineering">Engineering</a
         ><a href="about-timeline.html">About</a>
@@ -446,56 +464,11 @@
           confidential partner information, or claims awaiting validation.
         </p>
       </section>
-      <section class="section" id="publications">
-        <div class="heading">
-          <div>
-            <p class="label">Publications</p>
-            <h2>Writing &amp;<br /><em>formalization</em></h2>
-          </div>
-          <p>Public-facing research outputs and developing manuscripts.</p>
-        </div>
-        <div class="grid">
-          <article class="card feature">
-            <span class="tag">Published author-proposed theory program</span>
-            <h3>
-              <a href="tvft.html">TVFT<br /><em>fourteen-volume program</em></a>
-            </h3>
-            <p>
-              Five published split books developing a proposed
-              theoretical-physics framework across time, quantum theory,
-              gravity, matter, collapse, and cosmology.
-            </p>
-            <p><a href="tvft.html">Explore the publication program</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">Published theoretical monograph</span>
-            <h3>
-              <a href="mellophanerognosis.html"
-                >Mellophanerognosis<br />and the <em>Mellognostic Engram</em></a
-              >
-            </h3>
-            <p>
-              A conceptual framework for investigating what present reasoning
-              can learn from models of possible futures, while keeping
-              uncertainty and causal influence visible.
-            </p>
-            <p><a href="mellophanerognosis.html">Explore the publication</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">Published research atlas</span>
-            <h3>
-              <a href="grammar-of-emergence.html"
-                >The Grammar of<br /><em>Emergence</em></a
-              >
-            </h3>
-            <p>
-              An illustrated working atlas of organizational primitives,
-              emergent structures, and meta-architectures for cross-disciplinary
-              comparison.
-            </p>
-            <p><a href="grammar-of-emergence.html">Explore the atlas</a></p>
-          </article>
-        </div>
+      <section class="publication-stop" id="publications" aria-labelledby="publication-link">
+        <a href="publication-gallery.html">
+          <h2 id="publication-link">Publication Gallery</h2>
+          <span>Browse the seven books</span>
+        </a>
       </section>
       <section class="section" id="programs">
         <div class="heading">
