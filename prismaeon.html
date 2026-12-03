@@ -27,6 +27,8 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter
 .project-identity img{display:block;width:clamp(4.2rem,15.3vw,12rem);height:auto;flex:none}
 @media(max-width:360px){.project-identity{gap:.45rem}.project-identity h1{font-size:clamp(2.9rem,14vw,3.2rem)}.project-identity img{width:3.25rem}}
 </style>
+<link rel="stylesheet" href="assets/pronunciation/player.css">
+<script src="assets/pronunciation/player.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +43,15 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter
   <h1>Prismæon<sup>™</sup></h1>
   <img src="assets/prismaeon/symbol.webp" width="620" height="608" alt="Prismæon symbol, a continuous three-lobed loop in cyan, blue and violet.">
 </div>
+  <div class="name-readings" role="group" aria-label="Name pronunciation">
+    <div class="name-reading">
+      <span>Pronounced <span>PRIZ-may-on</span></span>
+      <button type="button" class="listen-name" aria-label="Hear Prismæon pronounced PRIZ-may-on" hidden>Hear the name</button>
+      <audio preload="none" src="assets/pronunciation/prismaeon.wav"></audio>
+      <noscript><a href="assets/pronunciation/prismaeon.wav">Listen to Prismæon</a></noscript>
+      <span role="status"></span>
+    </div>
+  </div>
 <p class="hero-subtitle">Making consequential compute operations explicit, bounded, and reviewable.</p>
 <p class="lede">Prismæon is a governed adaptive-compute architecture for hardware-controlled and heterogeneous workloads, developed by Nigel Patch through Prismaeon Inc. It makes the boundary around an important operation more explicit: what was authorized, what executed, what completed, and what evidence supports acceptance.</p>
 <div class="jump" aria-label="On this page"><a href="#problem">The problem</a><a href="#lifecycle">How it works</a><a href="#evidence">Physical evidence</a><a href="#boundaries">Claim boundaries</a><a href="#next">Next stage</a></div>

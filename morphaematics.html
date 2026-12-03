@@ -32,6 +32,8 @@ footer{padding:24px max(6vw,24px);background:var(--clay);font-size:13px}footer .
 @media(max-width:460px){.topics{grid-template-columns:1fr}nav{font-size:13px}.hero-subtitle{font-size:1.7rem}.lede{font-size:17px}footer .inner{display:block}footer span{display:block;margin-top:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="assets/pronunciation/player.css">
+<script src="assets/pronunciation/player.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +45,15 @@ footer{padding:24px max(6vw,24px);background:var(--clay);font-size:13px}footer .
 <section class="hero"><div class="inner">
 <div class="eyebrow"><span>Mathematics · Nigel Patch</span><span class="badge">Active research</span></div>
 <h1>Morphæmatics</h1>
+  <div class="name-readings" role="group" aria-label="Name pronunciation">
+    <div class="name-reading">
+      <span>Pronounced <span>mor-fay-MAT-iks</span></span>
+      <button type="button" class="listen-name" aria-label="Hear Morphæmatics pronounced mor-fay-MAT-iks" hidden>Hear the name</button>
+      <audio preload="none" src="assets/pronunciation/morphaematics.wav"></audio>
+      <noscript><a href="assets/pronunciation/morphaematics.wav">Listen to Morphæmatics</a></noscript>
+      <span role="status"></span>
+    </div>
+  </div>
 <p class="hero-subtitle">A mathematical language for meaning,<br>relationships, and transformation.</p>
 <p class="lede">Morphæmatics is a developing formal framework that asks how meaning and context can be expressed mathematically. It explores ways to describe how things relate, how structures change, and what remains recognizable through those changes.</p>
 <div class="jump" aria-label="On this page"><a href="#premise">The idea</a><a href="#questions">Research questions</a><a href="#work">Work developed</a><a href="#development">Current development</a></div>
