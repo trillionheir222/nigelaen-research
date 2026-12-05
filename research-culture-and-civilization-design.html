@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Culture &amp; Civilization Design — Nigel Patch</title>
+  <meta name="description" content="A guide to Nigel Patch’s writings on how researchers learn to question a design, how institutions use that knowledge, and how societies can revise the rules they inherit.">
+  <link rel="stylesheet" href="assets/pronunciation/player.css">
+  <script src="assets/pronunciation/player.js" defer></script>
+  <style>
+    :root { --ink: #17201e; --muted: #49524b; --paper: #f2f0e8; --line: #b1b2a6; --violet: #e5def4; --green: #d7fb64; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Arial, sans-serif; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .13em; }
+    :focus-visible { outline: 3px solid #5b4586; outline-offset: 4px; }
+    .skip { position: absolute; left: 1rem; top: -6rem; background: var(--green); padding: .65rem; z-index: 3; }
+    .skip:focus { top: .5rem; }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; padding: .85rem clamp(1rem, 5vw, 5rem); }
+    header { border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: bold .78rem/1.2 monospace; letter-spacing: .07em; }
+    .brand b { display: grid; place-items: center; border: 1px solid; border-radius: 50%; width: 2.2rem; height: 2.2rem; font: italic 1.55rem Georgia, serif; }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+    main > section { border-bottom: 1px solid var(--line); }
+    .wrap { width: min(74rem, 90%); margin: auto; padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.06; letter-spacing: -.038em; }
+    h1 { font-size: clamp(3rem, 6.6vw, 6.5rem); margin: 1.1rem 0 1.5rem; }
+    h2 { font-size: clamp(2.2rem, 4.5vw, 4.2rem); margin: .6rem 0 1.3rem; }
+    h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); margin: .6rem 0; }
+    .label { font: .78rem/1.5 'Courier New', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 46rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(15rem, .85fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+    .hero p + p { margin-top: .8rem; }
+    .name-readings { margin-bottom: 0; }
+    aside { padding: clamp(1.35rem, 3.5vw, 2.5rem); background: var(--violet); border-top: 3px solid var(--ink); }
+    aside strong { display: block; font: normal clamp(1.65rem, 2.8vw, 2.5rem)/1.08 Georgia, serif; margin: 1.15rem 0; }
+    .reading { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-top: 1.8rem; }
+    .reading article { padding: 1.4rem clamp(1rem, 2.2vw, 1.75rem); }
+    .reading article + article { border-left: 1px solid var(--line); }
+    .reading article:nth-child(2) { background: #ebe8dd; }
+    .reading p { font-size: 1rem; }
+    .reading .label { font-size: .78rem; }
+    .manual { background: #e7e5da; }
+    .intro { max-width: 48rem; }
+    .contents { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+    details { border-top: 1px solid var(--line); }
+    summary { padding: 1rem .2rem; cursor: pointer; font: 1.25rem/1.45 Georgia, serif; }
+    summary span { font: .8rem/1.5 monospace; margin-left: .4rem; color: var(--muted); white-space: nowrap; }
+    details[open] > summary { font-weight: bold; }
+    ol { padding: 0 0 .7rem 2.65rem; margin: 0; }
+    li { padding: .4rem 0 .65rem .25rem; }
+    li::marker { font: .82rem/1.4 monospace; }
+    li strong { display: block; }
+    li p { max-width: 52rem; color: var(--muted); }
+    .route { display: inline-block; margin-top: 1rem; font-weight: 600; }
+    footer { font-size: .85rem; padding-block: 1.35rem; }
+    @media (max-width: 48rem) {
+      .hero, .reading { grid-template-columns: 1fr; }
+      .reading article + article { border-left: none; border-top: 1px solid var(--line); }
+      .wrap { width: min(90%, 40rem); }
+      aside { max-width: 37rem; }
+    }
+    @media print {
+      header, footer, .skip, .name-readings, .route { display: none; }
+      .wrap { padding-block: 1.1rem; width: 100%; }
+      .hero, .reading { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html"><b aria-hidden="true">N</b> NIGELÆN RESEARCH</a>
+    <nav aria-label="Portfolio"><a href="index.html#programs">Research index</a><a href="research-release-board.html#civilization-design">Release Board</a></nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="title">
+      <div class="wrap hero">
+        <div>
+          <p class="label">Nigel Patch · Manuscripts in revision</p>
+          <h1 id="title">Research Culture &amp;<br><em>Civilization Design</em></h1>
+          <p class="lead">How does a society learn when to change its mind? Nigel Patch’s writings follow that question from the research notebook to the classroom, the legislature, and the institutions a generation leaves behind.</p>
+          <p>Patch calls the underlying method <em>Nigelæn Futurism</em>. It starts by asking which conditions an idea depends on. A design might work with an attentive inventor in the room. The harder question is what happens after that person leaves, the system grows, or someone discovers a reason to stop it.</p>
+          <div class="name-readings" role="group" aria-label="Nigelæn pronunciation"><div class="name-reading">
+            <span>Nigelæn · NYE-jel-ee-ən</span>
+            <button type="button" class="listen-name" aria-label="Hear Nigelæn pronounced" hidden>Hear the name</button>
+            <audio preload="none" src="assets/pronunciation/nigelaen.wav?v=ny-jel-ian"></audio>
+            <noscript><a href="assets/pronunciation/nigelaen.wav?v=ny-jel-ian">Listen to Nigelæn</a></noscript><span role="status"></span>
+          </div></div>
+        </div>
+        <aside>
+          <p class="label">A question to carry through the writings</p>
+          <strong>Who can call a halt?</strong>
+          <p>Imagine a city pilots a service and an independent reviewer spots a failure. Can a resident see the evidence? Who has the authority to pause the rollout? Will the next administration remember why it stopped?</p>
+          <p>The same case invites a research question about evidence, an educational question about judgment, and a legal question about power.</p>
+        </aside>
+      </div>
+    </section>
+    <section aria-labelledby="practice"><div class="wrap">
+      <p class="label">Research culture</p>
+      <h2 id="practice">How a method becomes a practice</h2>
+      <p class="intro">The <em>Nigelæn Field Manual</em>, included in the Futurism writing, lays out a ten-step inquiry. A researcher states an idea, identifies the conditions it must survive, and compares several designs. Contradictions give the researcher a reason to revise or abandon a candidate. A companion text, <em>Nigelæn Futurism Equations &amp; Scientific Method</em>, expresses that process symbolically.</p>
+      <div class="reading">
+        <article><p class="label">The practitioner · Companion draft</p><h3>The Nigelæn Maturity Ladder</h3><p>The Ladder describes a progression in judgment. A beginner might ask whether a proposal sounds plausible. A more practiced reader can identify two promises that cannot both hold and explain which assumption needs to change.</p></article>
+        <article><p class="label">The classroom · Manual chapter 11</p><h3>A Nigelæn Educational Canon</h3><p>The Canon asks what it would take to teach that judgment. Students trace consequences, examine past failures, and ask which decisions can be reversed. The writing follows those habits beyond school into professional and civic life.</p></article>
+        <article><p class="label">The institution · Companion draft</p><h3>The Nigelæn Foundational Charter</h3><p>Written in the form of a proposed agreement, this draft asks what an institution commits to when it adopts the method. Its provisions address who can examine a decision, what counts as a breach, and how people can recover when a system fails.</p></article>
+      </div>
+    </div></section>
+    <section class="manual" aria-labelledby="contents"><div class="wrap">
+      <p class="label">The Nigelæn Manual · 268 pages</p>
+      <h2 id="contents">Fourteen writings in one volume</h2>
+      <p class="intro">The manual opens with <em>The Book of the Breath and the Fire</em> and closes with a first-year checklist for a government. Between them, Patch tries out the same concerns in different forms, including a story, a constitution, proposed bills, and a curriculum. The fourteen chapters were assembled as PDFs in February 2026. The writings are being revised.</p>
+      <div class="contents">
+        <details open><summary>Origins and ways of seeing <span>Chapters 1–2</span></summary><ol>
+          <li><strong>The Book of the Breath and the Fire</strong><p>Two columns offer two readings of the same scene. One tells a myth about intelligence and fire. The other interprets it in terms of how knowledge is acquired, shared, and lost.</p></li>
+          <li><strong>The Nigelæn Era</strong><p>Imagined voices look back on a society changing its habits of inquiry. <em>A Law-Giver’s Appendix</em> closes the chapter by asking how those habits would change the writing of laws.</p></li>
+        </ol></details>
+        <details><summary>Writing laws and changing institutions <span>Chapters 3–6</span></summary><ol start="3">
+          <li><strong>A Nigelæn Constitutional Rewrite</strong><p>A proposed constitution that treats the ability to challenge a decision and recover from failure as matters of institutional design.</p></li>
+          <li><strong>Nigelæn Implementation Playbook</strong><p>A staged account of how a country might move from its existing institutions toward the proposed constitution.</p></li>
+          <li><strong>The Legislative Package Outline</strong><p>Fourteen proposed bills set out specific changes, beginning with a public record of systems that affect citizens and the people responsible for them.</p></li>
+          <li><strong>The Nigelæn International Charter</strong><p>How could countries share findings and review cross-border risks while retaining authority over their own institutions? This chapter considers cooperation among nations.</p></li>
+        </ol></details>
+        <details><summary>Limits on power and responsibility <span>Chapters 7–10</span></summary><ol start="7">
+          <li><strong>A Nigelæn-Compatible Military Doctrine</strong><p>A policy essay on civilian authority, restraint, and the conditions under which the use of force should end.</p></li>
+          <li><strong>The Global Prohibition Codex</strong><p>A proposed set of limits on systems whose consequences people could neither oversee nor reverse.</p></li>
+          <li><strong>A Civilization-Scale Timeline</strong><p>Two imagined 500-year histories compare the consequences of adopting the framework and continuing without it.</p></li>
+          <li><strong>A Human Oath for High-Scale Builders</strong><p>A professional oath asks what responsibilities should follow an engineer, funder, or leader whose decisions affect people they will never meet.</p></li>
+        </ol></details>
+        <details><summary>Education, economics, and transition <span>Chapters 11–14</span></summary><ol start="11">
+          <li><strong>A Nigelæn Educational Canon</strong><p>A curriculum for learning to recognize limits, trace failures, and exercise independent judgment.</p></li>
+          <li><strong>A Post-Scarcity Transition Framework</strong><p>If machines take on more of the work of producing what people need, how might that change livelihoods, public services, and the way people choose to spend their time?</p></li>
+          <li><strong>A Failure Atlas</strong><p>A catalogue of recurring ways institutions can break down, including cases where incentives conceal the first signs of failure.</p></li>
+          <li><strong>The 12-Month First-Actions Checklist</strong><p>A proposed first year of government action that asks which steps would make problems visible and leave room to change course.</p></li>
+        </ol></details>
+      </div>
+      <a class="route" href="research-release-board.html#civilization-design">View the manuscript status on the Release Board</a>
+    </div></section>
+  </main>
+  <footer><span>© 2026 Nigel Patch · Nigelæn Research</span><a href="index.html#programs">Return to programs of inquiry</a></footer>
+</body>
+</html>
