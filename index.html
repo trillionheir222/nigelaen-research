@@ -7,7 +7,15 @@
       name="description"
       content="Nigelæn Research Archive — independent research across mathematics, computation, physics, intelligence, and systems design."
     />
-    <title>Nigelæn Research Archive</title>
+    <title>Nigel Patch · Nigelæn Research</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nigelæn Research">
+  <meta property="og:title" content="Nigel Patch · Nigelæn Research">
+  <meta property="og:description" content="Nigelæn Research Archive — independent research across mathematics, computation, physics, intelligence, and systems design.">
+  <meta property="og:image" content="https://trillionheir222.github.io/nigelaen-research/assets/nigel-patch-portfolio.jpg">
+  <meta property="og:image:alt" content="Nigel Patch, independent research and creative practice, alongside his portrait.">
+  <meta name="twitter:card" content="summary_large_image">
+
     <style>
       :root {
         --ink: #17201e;
@@ -75,7 +83,7 @@
         border-radius: 50%;
         font: italic 22px var(--serif);
       }
-      nav {
+      .head nav {
         display: flex;
         gap: 22px;
         font: 11px var(--mono);
@@ -156,10 +164,17 @@
         max-width: 1000px;
         letter-spacing: -0.04em;
       }
-      .intro .small {
-        max-width: 680px;
-        color: #ccd3cc;
+      .intro .big { margin: .45em 0 .6em; }
+      .review-links {
+        display: flex;
+        gap: .3rem 1.8rem;
+        flex-wrap: wrap;
       }
+      .review-links a { padding: .65rem 0; text-underline-offset: .22em; }
+      .hero .review-jump { position: relative; z-index: 1; display: inline-block; padding: .65rem .8rem; }
+      footer address { font-style: normal; }
+      footer address a { display: inline-block; padding-block: .3rem; }
+      @media (max-width: 40rem) { footer address { grid-column: 1 / -1; } }
       .section {
         border-bottom: 1px solid var(--line);
       }
@@ -178,30 +193,88 @@
       .heading > p {
         max-width: 350px;
       }
-      .grid,
-      .programs,
-      .two,
-      .atlas {
-        display: grid;
-        gap: 1px;
-        background: var(--line);
-        border: 1px solid var(--line);
-      }
-      .grid {
-        grid-template-columns: 1.15fr 1fr 1fr;
-      }
-      .card,
-      .program {
-        padding: 30px;
-        background: var(--paper);
-        min-height: 330px;
+      #programs .heading { margin-bottom: 2rem; }
+      .subject-links {
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
+        gap: .25rem 1.5rem;
+        margin: 0 0 clamp(2rem, 5vw, 4rem);
+        padding: .7rem 0;
+        border-block: 1px solid var(--line);
+        list-style: none;
       }
-      .card.feature,
-      .program.feature {
-        background: var(--lime);
+      .subject-links a {
+        display: inline-block;
+        padding: .5rem 0;
+        font: .88rem/1.4 var(--sans);
       }
+      .subject-group {
+        display: grid;
+        grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+        align-items: start;
+        gap: clamp(1.5rem, 4vw, 4.5rem);
+        padding-block: clamp(1.75rem, 3.4vw, 3.5rem);
+        border-top: 2px solid var(--ink);
+      }
+      .subject-group:last-child { padding-bottom: 0; }
+      .subject-group h3 {
+        font-size: clamp(1.9rem, 3vw, 3.25rem);
+        line-height: 1.03;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .programs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem clamp(1.5rem, 3vw, 3.25rem);
+      }
+      .program {
+        min-width: 0;
+        padding-top: .8rem;
+        border-top: 1px solid var(--line);
+      }
+      .program-lead {
+        --art-size: clamp(5rem, 9vw, 8.5rem);
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--art-size) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(.8rem, 1.4vw, 1.4rem);
+        margin-bottom: .8rem;
+      }
+      .program-art {
+        display: block;
+        align-self: start;
+        width: var(--art-size);
+        height: var(--art-size);
+        object-fit: contain;
+      }
+      .program-art.mark { padding: 3%; }
+      .program-art.glyph { background: white; object-fit: cover; }
+      .program h4 a::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: var(--art-size);
+        height: var(--art-size);
+      }
+      .program h4 a:focus-visible::before { outline: 2px solid currentColor; outline-offset: 3px; }
+      .program h4 {
+        margin: .55rem 0 .4rem;
+        font: 400 clamp(1.45rem, 2.1vw, 2.25rem)/1.08 var(--serif);
+        letter-spacing: -.035em;
+        overflow-wrap: anywhere;
+      }
+      .program h4 a { text-decoration-thickness: 1px; text-underline-offset: .13em; }
+      .program h4 a:hover, .subject-links a:hover { background: var(--lime); }
+      .program p, .private-note p { margin: 0; max-width: 65ch; }
+      .private-note, .program:only-child { grid-column: 1 / -1; }
+      .private-note {
+        padding: .7rem 1rem;
+        border-inline-start: 2px solid var(--line);
+        font-size: .92rem;
+      }
+      .private-note h4 { margin: 0 0 .15rem; font: 600 1rem/1.4 var(--sans); }
       .tag {
         display: inline-block;
         border: 1px solid currentColor;
@@ -210,6 +283,7 @@
         font: 10px var(--mono);
         text-transform: uppercase;
         width: max-content;
+        max-width: 100%;
       }
       .active {
         color: #285b6a;
@@ -223,121 +297,41 @@
       .planned {
         color: #725822;
       }
-      .card h3,
-      .program h3 {
-        font-size: clamp(2rem, 3.3vw, 3.7rem);
-        line-height: 0.9;
-        margin: 48px 0 15px;
-      }
-      .text-link {
-        margin-top: auto;
-        font: 11px var(--mono);
-        width: max-content;
-      }
-      .programs {
-        grid-template-columns: 1fr 1fr;
-      }
-      .two {
-        grid-template-columns: 1fr 1fr;
-      }
-      .two article {
-        padding: 42px;
-        background: var(--ink);
-        color: var(--paper);
-        min-height: 280px;
-      }
-      .two article + article {
-        background: var(--clay);
-        color: var(--ink);
-      }
-      .two h3 {
-        font-size: clamp(2rem, 4vw, 4rem);
-        line-height: 0.9;
-        margin: 50px 0 15px;
-      }
-      .atlas {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-        background: none;
-        border: 0;
-      }
-      .atlas article {
-        border-top: 2px solid;
-        padding-top: 14px;
-      }
-      .atlas h3 {
-        font-size: clamp(2rem, 3vw, 3.4rem);
-        line-height: 0.9;
-        margin: 42px 0 12px;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-      }
-      .chips span {
-        border: 1px solid;
-        border-radius: 30px;
-        padding: 8px 12px;
-        font-size: 0.83rem;
+      @media (max-width: 64rem) {
+        .subject-group { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
       }
       .creative {
         background: var(--ink);
         color: var(--paper);
       }
-      .creative-status {
-        display: block;
-        margin-top: .65rem;
-        font: .94rem/1.4 var(--sans, Arial, sans-serif);
-      }
-      .collection-feature {
+      .creative-cards {
         display: grid;
-        grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        column-gap: clamp(1.5rem,4vw,3.5rem);
+      }
+      .creative-card {
+        display: flex;
+        gap: clamp(.9rem,2vw,1.55rem);
         align-items: center;
-        gap: clamp(1.25rem, 3vw, 3.5rem);
-        padding: 1rem;
-        margin: 0 0 1.5rem;
-        border: 1px solid #ffffff65;
+        min-width: 0;
+        padding: 1.2rem 0;
+        border-top: 1px solid #ffffff60;
         color: inherit;
         text-decoration: none;
       }
-      .collection-feature img { display: block; width: 100%; height: auto; }
-      .collection-feature strong { display: block; margin: .4rem 0; font: clamp(1.7rem, 3vw, 3rem)/1.04 var(--serif); }
-      .collection-feature:hover strong, .collection-feature:focus-visible strong { text-decoration: underline; }
-      @media (max-width: 620px) { .collection-feature { grid-template-columns: 1fr; } }
-      .items {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        border-top: 1px solid #fff6;
+      .creative-card img {
+        width: clamp(5.25rem,9.5vw,9rem);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+        flex: none;
+        background: #101615;
       }
-      .items p {
-        margin: 0;
-        padding: 20px;
-        border-bottom: 1px solid #fff6;
-        font: clamp(1.2rem, 2.2vw, 2rem)/1 var(--serif);
-      }
-      .timeline {
-        max-width: 700px;
-      }
-      .timeline article {
-        border-left: 1px solid;
-        padding: 0 0 28px 22px;
-        position: relative;
-      }
-      .timeline article:before {
-        content: "";
-        position: absolute;
-        width: 9px;
-        height: 9px;
-        background: var(--clay);
-        border-radius: 50%;
-        left: -5px;
-        top: 2px;
-      }
-      .timeline b {
-        font: 10px var(--mono);
-        text-transform: uppercase;
-      }
+      .creative-card strong { display: block; margin: .22rem 0; font: 400 clamp(1.4rem,2.15vw,2.35rem)/1.06 var(--serif); }
+      .creative-card small { display:block; font: .94rem/1.4 var(--sans, Arial, sans-serif); }
+      .creative-card:hover strong,.creative-card:focus-visible strong { text-decoration: underline; text-underline-offset: .12em; }
+      .creative-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+      @media(max-width:54rem) { .creative-cards { grid-template-columns: minmax(0,1fr); } }
       footer {
         padding: 45px 6vw;
         background: var(--clay);
@@ -383,17 +377,7 @@
         .heading {
           display: block;
         }
-        .grid,
-        .programs,
-        .two,
-        .atlas,
-        .items {
-          grid-template-columns: 1fr;
-        }
-        .card,
-        .program {
-          min-height: 280px;
-        }
+        .programs { grid-template-columns: minmax(0, 1fr); }
       }
           .hero .name-readings { position: relative; z-index: 1; }
       .publication-stop {
@@ -445,7 +429,7 @@
       <nav aria-label="Main navigation">
         <a href="publication-gallery.html">Publications</a><a href="#programs">Programs</a
         ><a href="research-release-board.html">Release board</a
-        ><a href="#engineering">Engineering</a
+        ><a href="#creative">Creative practice</a
         ><a href="about-timeline.html">About</a>
       </nav>
     </header>
@@ -467,394 +451,326 @@
             </div>
           </div>
         <a class="cv-download" href="assets/cv/Nigel-Patch-Research-CV.pdf" download>Download research CV <span>(PDF, 2 pages)</span></a>
+        <a class="review-jump" href="#selected-research">Start with selected research</a>
         <div class="orb" aria-hidden="true"></div>
       </section>
-      <section class="intro">
-        <p class="label">Orientation</p>
-        <p class="big">
-          This archive documents a <em>research practice</em> at the
-          intersection of relational mathematics, future-facing intelligence
-          systems, novel compute, and technological design.
-        </p>
-        <p class="small">
-          Entries distinguish public work, implemented and tested systems,
-          active research, conceptual work, and plans. The archive does not
-          disclose proprietary implementations, private invention records,
-          confidential partner information, or claims awaiting validation.
-        </p>
+      <section class="intro" id="selected-research" aria-labelledby="selected-research-title">
+        <p class="label">Selected research</p>
+        <h2 class="big" id="selected-research-title">How do simple rules shape what a system can do?</h2>
+        <p style="max-width:66ch">In Prismæon, Nigel Patch implemented rules for how data moves through hardware and tested them on an FPGA board. In <em>The Grammar of Emergence</em>, he uses annotated charts to ask how elements such as memory and feedback combine into larger structures.</p>
+        <nav class="review-links" aria-label="Selected research and contact">
+          <a href="prismaeon.html#evidence">Examine the hardware test results</a>
+          <a href="grammar-of-emergence.html">Explore the published atlas</a>
+          <a href="research-release-board.html">Check project status</a>
+          <a href="#contact">Contact Nigel</a>
+        </nav>
       </section>
       <section class="publication-stop" id="publications" aria-labelledby="publication-link">
         <a href="publication-gallery.html">
           <h2 id="publication-link">Publication Gallery</h2>
-          <span>Browse the seven books</span>
+          <span>Read and cite Nigel Patch’s seven published books. Explore manuscripts in preparation.</span>
         </a>
       </section>
-      <section class="section" id="programs">
+      <section class="section" id="programs" aria-labelledby="programs-heading">
         <div class="heading">
           <div>
             <p class="label">Research index</p>
-            <h2>Programs of<br /><em>inquiry</em></h2>
+            <h2 id="programs-heading">Programs of<br /><em>inquiry</em></h2>
           </div>
-          <p>
-            A living index rather than a ranked list. Each entry is framed by
-            what can be responsibly documented today.
-            <a href="research-release-board.html"
-              >Read the public documentation and disclosure map.</a
-            >
-          </p>
+          <p>Browse the projects by field. For the current status of each project and its public documentation, visit the <a href="research-release-board.html">Research Release Board</a>.</p>
         </div>
-        <div class="programs">
-          <article class="program">
-            <span class="tag active">Research draft</span>
-            <h3><a href="intelligence-as-flow.html">Theory of Regulated Intelligence Flow</a></h3>
-            <p>
-              How much of what a system knows becomes useful action in time?
-              A theoretical study of memory, workload, and the bottlenecks
-              between generating an answer and checking it.
-            </p>
-            <a class="text-link" href="intelligence-as-flow.html">Explore the research profile</a>
-          </article>
-          <article class="program">
-            <span class="tag active">Manuscript in revision</span>
-            <h3><a href="mythological-adversary-canon.html">The Mythological Adversary Canon</a></h3>
-            <p>What can a water-carrying broom teach an AI designer? Nigel Patch uses myths and literary tales to examine delegated authority, oversight, and the goals people give their tools.</p>
-            <a class="text-link" href="mythological-adversary-canon.html">Explore the Canon</a>
-          </article>
-          <article class="program">
-            <span class="tag active">Manuscripts in revision</span>
-            <h3><a href="research-culture-and-civilization-design.html">Research Culture &amp; Civilization Design</a></h3>
-            <p>What happens to a good idea after its inventor leaves? Nigel Patch’s fourteen-chapter manual and companion writings follow that question from the research notebook to the classroom and the legislature.</p>
-            <a class="text-link" href="research-culture-and-civilization-design.html">Explore the writings</a>
-          </article>
-          <article class="program">
-            <span class="tag active">Active research</span>
-            <h3><a href="morphaematics.html">Morphæmatics</a></h3>
-            <p>
-              A developing mathematical language for meaning, relationships, and
-              transformation, supported by four substantial manuscript drafts.
-            </p>
-            <a class="text-link" href="morphaematics.html"
-              >Explore Morphæmatics</a
-            >
-          </article>
-          <article class="program feature">
-            <span class="tag tested">Implemented / physically tested</span>
-            <h3><a href="prismaeon.html">Prismæon™</a></h3>
-            <p>
-              A governed adaptive-compute architecture with an identity-verified
-              FPGA reference implementation and bounded physical testing on an
-              AMD Kria KR260.
-            </p>
-            <a class="text-link" href="prismaeon.html">Explore Prismæon™</a>
-          </article>
-          <article class="program">
-            <span class="tag active">Active experimental research</span>
-            <h3><a href="frankenlab.html">FrankenLab</a></h3>
-            <p>When do two computing methods work better together? Nigel Patch builds small hybrid prototypes and compares how they perform on the same task.</p>
-            <a class="text-link" href="frankenlab.html">Explore FrankenLab</a>
-          </article>
-          <article class="program">
-            <span class="tag">Historical research architecture</span>
-            <h3><a href="patchos.html">PatchOS</a></h3>
-            <p>How can the same pattern point to different outcomes? PatchOS explored how to preserve the context behind competing interpretations.</p>
-            <a class="text-link" href="patchos.html">Explore PatchOS</a>
-          </article>
-          <article class="program">
-            <span class="tag concept">Confidential</span>
-            <h3>Protected foundational research</h3>
-            <p>
-              A private theoretical-physics inquiry. Its central question,
-              models, methods, and results are withheld while disclosure
-              strategy is evaluated.
-            </p>
-          </article>
-          <article class="program">
-            <span class="tag concept">Private R&amp;D</span>
-            <h3>Confidential cognitive systems R&amp;D</h3>
-            <p>Patch’s wider program of private cognitive systems research includes <a href="patchos.html#direction">PatchOS</a>, the subject of a public historical profile.</p>
-          </article>
-          <article class="program">
-            <span class="tag concept">Documented design study</span>
-            <h3><a href="asep.html">ASEP</a></h3>
-            <p>
-              Advanced Symbiotic Enhancements and Protections explores how
-              technology could assist movement and respond to human intent
-              while the person retains control. Patch’s private design record
-              spans 3,325 pages.
-            </p>
-            <a class="text-link" href="asep.html">Explore ASEP</a>
-          </article>
-          <article class="program">
-            <span class="tag tested">Wearable prototype tested</span>
-            <h3><a href="exosoma.html" aria-label="EΞOMA (Exosoma)">EΞOMA</a></h3>
-            <p>
-              Exosoma is Nigel Patch’s independent research into how wearable
-              technology can extend what people can do with the devices around
-              them. It explores how displays and controls worn on the body could
-              help someone notice what needs attention and act on it with less
-              interruption to the task at hand.
-            </p>
-            <a class="text-link" href="exosoma.html">Explore EΞOMA</a>
-          </article>
-          <article class="program">
-            <span class="tag">Published author-proposed theory program</span>
-            <h3><a href="tvft.html">TVFT</a></h3>
-            <p>
-              A public theoretical framework explored across a fourteen-volume
-              writing program. Its claims should be read as author-proposed
-              theory, not scientific consensus.
-            </p>
-          </article>
-          <article class="program">
-            <span class="tag published">Published research atlas</span>
-            <h3><a href="grammar-of-emergence.html">Grammar of Emergence</a></h3>
-            <p>
-              A visual working vocabulary for comparing organizational patterns
-              across disciplines, without treating resemblance as proof of a
-              shared mechanism.
-            </p>
-            <a class="text-link" href="grammar-of-emergence.html"
-              >Explore the research atlas</a
-            >
-          </article>
-          <article class="program">
-            <span class="tag published">Published work</span>
-            <h3>
-              <a href="mellophanerognosis.html"
-                >Mellophanerognosis &amp; the Mellognostic Engram</a
-              >
-            </h3>
-            <p>
-              A vocabulary for investigating what present reasoning can learn
-              from models of possible futures while keeping uncertainty,
-              evidence, and causation in view.
-            </p>
-            <a class="text-link" href="mellophanerognosis.html"
-              >Explore the publication</a
-            >
-          </article>
-          <article class="program">
-            <span class="tag concept">Protected catalogue</span>
-            <h3><a href="invention-atlas.html">Invention Atlas</a></h3>
-            <p>
-              A public-safe map of approximately 270 conceptual invention
-              records, organized by broad technical subject without releasing
-              individual designs or mechanisms.
-            </p>
-            <a class="text-link" href="invention-atlas.html"
-              >Explore the Invention Atlas</a
-            >
-          </article>
-        </div>
-      </section>
-      <section class="section" id="engineering">
-        <div class="heading">
-          <div>
-            <p class="label">Computing &amp; engineering</p>
-            <h2>Making ideas<br /><em>testable</em></h2>
+        <nav class="index-nav" aria-label="Research subjects">
+          <ul class="subject-links">
+            <li><a href="#engineering">Computing &amp; engineering</a></li>
+            <li><a href="#wearables-invention">Wearable technology &amp; invention</a></li>
+            <li><a href="#intelligence">Intelligence &amp; reasoning</a></li>
+            <li><a href="#physics-mathematics">Physics, mathematics &amp; emergence</a></li>
+            <li><a href="#research-culture">Research culture &amp; institutions</a></li>
+          </ul>
+        </nav>
+        <section class="subject-group" id="engineering" aria-labelledby="engineering-heading">
+          <h3 id="engineering-heading">Computing &amp; engineering</h3>
+          <div class="programs">
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art mark" src="assets/research-index/prismaeon.webp"
+                  alt="A luminous three-lobed loop in blue and violet." width="512" height="502" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag tested">Implemented / physically tested</span>
+                  <h4><a href="prismaeon.html">Prismæon™</a></h4>
+                </div>
+              </div>
+              <p>
+                A governed adaptive-compute architecture with an identity-verified
+                FPGA reference implementation and bounded physical testing on an
+                AMD Kria KR260.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/frankenlab.webp"
+                  alt="A strip of punched paper feeds a prism and a loom shuttle. Colored light crosses into a woven pattern." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag active">Active experimental research</span>
+                  <h4><a href="frankenlab.html">FrankenLab</a></h4>
+                </div>
+              </div>
+              <p>When do two computing methods work better together? Nigel Patch builds small hybrid prototypes and compares how they perform on the same task. <a href="frankenlab.html#temporal-chimera">Temporal Chimera</a> investigates memory for the order of events.</p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/patchos.webp"
+                  alt="Rows of code form a transparent cylinder. Lines enter from the left and branch out from several layers on the right." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag">Historical research architecture</span>
+                  <h4><a href="patchos.html">PatchOS</a></h4>
+                </div>
+              </div>
+              <p>How can the same pattern point to different outcomes? PatchOS explored how to preserve the context behind competing interpretations. The profile includes <a href="patchos.html#implementation">checks on the reconstructed model</a>.</p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/nigelos.webp"
+                  alt="Five rounded workshop signs show drafting, machining, writing, inspecting and printing. Dashed paths connect the stations." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag">Archived experiment</span>
+                  <h4><a href="nigelos.html">NigelOS</a></h4>
+                </div>
+              </div>
+              <p>What happens between one specialist finishing a task and another picking it up? A retrospective on Patch’s early experiment with AI agents.</p>
+            </article>
+            <article class="private-note">
+              <h4>Confidential cognitive systems R&amp;D</h4>
+              <p>Patch’s wider program of private cognitive systems research includes <a href="patchos.html#direction">PatchOS</a>, the subject of a public historical profile.</p>
+            </article>
           </div>
-          <p>
-            Engineering programs are framed as work in progress, with public
-            claims limited to scope and maturity.
-          </p>
-        </div>
-        <div class="two">
-          <article>
-            <span class="tag tested">Implemented / physically tested</span>
-            <h3>
-              <a href="prismaeon.html">Prismæon™</a><br /><em>FPGA work</em>
-            </h3>
-            <p>
-              A governed adaptive-compute architecture with an implemented,
-              deployed FPGA reference configuration and bounded physical test
-              evidence. Proprietary technical artifacts remain private.
-            </p>
-            <p><a href="prismaeon.html">Explore technical profile</a></p>
-          </article>
-          <article>
-            <span class="tag active">Active experimental research</span>
-            <h3><a href="frankenlab.html">FrankenLab</a></h3>
-            <p>Temporal Chimera explores what a system can remember about the order of events in a noisy signal.</p>
-            <p><a href="frankenlab.html#temporal-chimera">Meet Temporal Chimera</a></p>
-          </article>
-          <article>
-            <span class="tag">Archival reconstruction</span>
-            <h3><a href="patchos.html">PatchOS</a></h3>
-            <p>Selected parts of the historical model were reconstructed to examine how they represented differences between possible outcomes.</p>
-            <p><a href="patchos.html#implementation">Read about the archival checks</a></p>
-          </article>
-          <article>
-            <span class="tag">Archived experiment</span>
-            <h3><a href="nigelos.html">NigelOS</a></h3>
-            <p>What happens between one specialist finishing a task and another picking it up? A retrospective on Patch’s early experiment with AI agents.</p>
-            <p><a href="nigelos.html">Read the retrospective</a></p>
-          </article>
-        </div>
-      </section>
-      <section class="section">
-        <p class="label">Research atlases</p>
-        <h2>Maps for<br /><em>complexity.</em></h2>
-        <div class="atlas">
-          <article>
-            <span class="label">01</span>
-            <h3>
-              <a href="grammar-of-emergence.html"
-                >Organizational<br />Primitives</a
-              >
-            </h3>
-            <p>
-              A published conceptual taxonomy of recurring organizing
-              concepts—including flow, constraint, memory, resonance, feedback,
-              topology, coupling, and persistence.
-            </p>
-          </article>
-          <article>
-            <span class="label">02</span>
-            <h3>
-              <a href="grammar-of-emergence.html">Emergent<br />Structures</a>
-            </h3>
-            <p>
-              A companion visual matrix for proposed structures arising through
-              composition, with unresolved and revisable positions kept visible.
-            </p>
-          </article>
-          <article>
-            <span class="label">03</span>
-            <h3>
-              <a href="grammar-of-emergence.html">Meta-<br />Architectures</a>
-            </h3>
-            <p>
-              An exploratory layer examining recursive sequences: primitives →
-              structures → organizers → new constraints → new organization.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="section">
-        <div class="heading">
-          <div>
-            <p class="label">Inventions &amp; IP</p>
-            <h2><a href="invention-atlas.html">Concept families,<br /><em>not disclosures.</em></a></h2>
+        </section>
+        <section class="subject-group" id="wearables-invention" aria-labelledby="wearables-invention-heading">
+          <h3 id="wearables-invention-heading">Wearable technology &amp; invention</h3>
+          <div class="programs">
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/asep.webp"
+                  alt="White circuit traces and a trident inside a blue shield above the rounded ASEP wordmark." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag concept">Documented design study</span>
+                  <h4><a href="asep.html">ASEP</a></h4>
+                </div>
+              </div>
+              <p>
+                Advanced Symbiotic Enhancements and Protections explores how
+                technology could assist movement and respond to human intent
+                while the person retains control. Patch’s private design record
+                spans 3,325 pages.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art mark" src="assets/exosoma/calligraphic-xs-transparent.webp"
+                  alt="A sweeping purple X and S joined into one mark." width="608" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag tested">Wearable prototype tested</span>
+                  <h4><a href="exosoma.html" aria-label="EΞOMA (Exosoma)">EΞOMA</a></h4>
+                </div>
+              </div>
+              <p>
+                Exosoma is Nigel Patch’s independent research into how wearable
+                technology can extend what people can do with the devices around
+                them. It explores how displays and controls worn on the body could
+                help someone notice what needs attention and act on it with less
+                interruption to the task at hand.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/invention-atlas.webp"
+                  alt="Small imagined instruments take shape in streams spilling from the pages of an upside-down book." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag concept">Protected catalogue</span>
+                  <h4><a href="invention-atlas.html">Invention Atlas</a></h4>
+                </div>
+              </div>
+              <p>The Atlas organizes approximately 270 invention records into 22 technical chapters. Its public overview covers six broad subject areas, including sensing, materials, and manufacturing. Individual designs remain private.</p>
+            </article>
           </div>
-          <p>
-            The protected Invention Atlas contains approximately 270 conceptual
-            entries. Its public profile introduces the broad subject areas
-            without disclosing individual designs or mechanisms.
-          </p>
-        </div>
-        <div class="chips">
-          <span>Guided-wave infrastructure</span
-          ><span>Electromagnetic sensing</span
-          ><span>Programmable field volumes</span
-          ><span>Reconfigurable materials</span
-          ><span>Photonics &amp; structured light</span
-          ><span>Plasma technologies</span
-          ><span>Acoustic &amp; multiphysics systems</span
-          ><span>Advanced manufacturing</span><span>Inverse design</span
-          ><span>Automated discovery</span><span>Advanced diagnostics</span
-          ><span>Human–technology interfaces</span>
-        </div>
+        </section>
+        <section class="subject-group" id="intelligence" aria-labelledby="intelligence-heading">
+          <h3 id="intelligence-heading">Intelligence &amp; reasoning</h3>
+          <div class="programs">
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/intelligence-as-flow.webp"
+                  alt="Three blue tributaries carry numbers on the left, shapes in the center and letters on the right. All three appear together in the current below a red sluice gate." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag active">Research draft</span>
+                  <h4><a href="intelligence-as-flow.html">Theory of Regulated Intelligence Flow</a></h4>
+                </div>
+              </div>
+              <p>
+                How much of what a system knows becomes useful action in time?
+                A theoretical study of memory, workload, and the bottlenecks
+                between generating an answer and checking it.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/mythological-adversary-canon.webp"
+                  alt="Two enchanted brooms hurry left, swinging wooden pails. Water sloshes onto the mostly dry floor." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag active">Manuscript in revision</span>
+                  <h4><a href="mythological-adversary-canon.html">The Mythological Adversary Canon</a></h4>
+                </div>
+              </div>
+              <p>What can a water-carrying broom teach an AI designer? Nigel Patch uses myths and literary tales to examine delegated authority, oversight, and the goals people give their tools.</p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/mellophanerognosis.webp"
+                  alt="Left, a four o’clock watch over a possible future with a shattered vase. Right, at three o’clock, a hand moves the intact vase away from the edge." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag published">Published work</span>
+                  <h4>
+                    <a href="mellophanerognosis.html"
+                      >Mellophanerognosis &amp; the Mellognostic Engram</a
+                    >
+                  </h4>
+                </div>
+              </div>
+              <p>
+                A vocabulary for investigating what present reasoning can learn
+                from models of possible futures while keeping uncertainty,
+                evidence, and causation in view.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="subject-group" id="physics-mathematics" aria-labelledby="physics-mathematics-heading">
+          <h3 id="physics-mathematics-heading">Physics, mathematics &amp; emergence</h3>
+          <div class="programs">
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/tvft.webp"
+                  alt="The overlapping colored loops from the first TVFT book cover." width="294" height="294" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag">Published author-proposed theory program</span>
+                  <h4><a href="tvft.html">TVFT</a></h4>
+                </div>
+              </div>
+              <p>
+                A public theoretical framework explored across a fourteen-volume
+                writing program. Its claims should be read as author-proposed
+                theory, not scientific consensus.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art glyph" src="assets/research-index/morphaeonic-three-crossings.svg"
+                  alt="A rounded black trefoil with one interruption in the lower strand at each of its three crossings." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag active">Active research</span>
+                  <h4><a href="morphaematics.html">Morphæmatics</a></h4>
+                </div>
+              </div>
+              <p>
+                A developing mathematical language for meaning, relationships, and
+                transformation, supported by four substantial manuscript drafts.
+              </p>
+            </article>
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/grammar-of-emergence.webp"
+                  alt="A dense matrix of pastel-colored cells from the published Periodic Chart of Emergent Structures." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag published">Published research atlas</span>
+                  <h4><a href="grammar-of-emergence.html">Grammar of Emergence</a></h4>
+                </div>
+              </div>
+              <p>
+                Three layers of a visual atlas — Organizational Primitives, Emergent Structures, and Meta-Architectures — trace how simple operations combine into patterns and how those patterns shape what happens next.
+              </p>
+            </article>
+            <article class="private-note">
+              <h4>Protected foundational research</h4>
+              <p>
+                A private theoretical-physics inquiry. Its central question,
+                models, methods, and results are withheld while disclosure
+                strategy is evaluated.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="subject-group" id="research-culture" aria-labelledby="research-culture-heading">
+          <h3 id="research-culture-heading">Research culture &amp; institutions</h3>
+          <div class="programs">
+            <article class="program">
+              <div class="program-lead">
+                <img class="program-art" src="assets/research-index/research-culture-and-civilization-design.webp"
+                  alt="A town sits on a cutaway blue mineral. An illuminated stair connects chambers for research, teaching and civic debate." width="512" height="512" loading="lazy" decoding="async" />
+                <div>
+                  <span class="tag active">Manuscripts in revision</span>
+                  <h4><a href="research-culture-and-civilization-design.html">Research Culture &amp; Civilization Design</a></h4>
+                </div>
+              </div>
+              <p>What happens to a good idea after its inventor leaves? Nigel Patch’s fourteen-chapter manual and companion writings follow that question from the research notebook to the classroom and the legislature.</p>
+            </article>
+          </div>
+        </section>
       </section>
       <section class="section creative" id="creative">
         <div class="heading">
           <div>
-            <p class="label">Creative &amp; educational</p>
-            <h2>Research culture<br /><em>as practice.</em></h2>
+            <h2><a href="creative-educational-practice.html">Creative &amp; Educational<br /><em>Practice</em></a></h2>
           </div>
           <p>
-            Creative work and educational design are adjacent research
-            practices—not empirical evidence for technical programs.
+            Explore Nigel Patch’s artwork, fiction, music, and design alongside the questions that guide his independent study.
+            <a href="creative-educational-practice.html">Visit the creative and educational hub</a>.
           </p>
         </div>
-        <a class="collection-feature" href="selected-artwork.html">
-          <img src="assets/selected-artwork/1578.webp" width="1320" height="1313" loading="lazy" alt="Four linked figures extend their legs toward the corners of the drawing.">
-          <span><span class="label">Visual art by Nigel Patch</span>
-            <strong>Selected Artwork</strong>
-            Browse 50 images spanning figure drawings, geometric studies, paintings, and wearable objects.
-          </span>
-        </a>
-        <a class="collection-feature" href="penthouse-collection.html">
-          <img src="assets/penthouse-collection/room-ascension-series.webp" width="1536" height="1024" loading="lazy" alt="Four paintings from the Ascension Series grouped along a corridor.">
-          <span><span class="label">The Penthouse Collection · Private sale</span>
-            <strong>Electric Saints &amp; Modern Mythologies</strong>
-            Eight paintings by four artists, curated by Nigel Patch for one residential collection.
-          </span>
-        </a>
-        <div class="items">
-          <p>
-            <a href="the-things-we-need.html">The Things We Need</a>
-            <small class="creative-status">Science-fiction novel · Editing for publication</small>
-          </p>
-          <p><a href="mythological-adversary-canon.html">The Mythological Adversary Canon</a></p>
-          <p>
-            <a href="symphony.html">Nigelæn Symphony Project</a>
-            <small class="creative-status">Orchestra, electronics &amp; solo soprano · In development</small>
-          </p>
-          <p>
-            <a href="geometric-sculptures.html">Geometric Sculptures</a>
-            <small class="creative-status">Sacred Hands and The Table of Lesbos · Digital design studies</small>
-          </p>
-          <p>
-            <a href="study-library.html">Study Library</a>
-            <small class="creative-status">Independent learning · Study questions and public readings</small>
-          </p>
-          <p>Scientific publishing workflows</p>
+        <div class="creative-cards">
+          <a class="creative-card" href="selected-artwork.html">
+            <img src="assets/selected-artwork/1578.webp" width="1320" height="1313" loading="lazy" alt="Four linked figures reach diagonally toward the corners.">
+            <span><span class="label">Visual art</span><strong>Selected Artwork by Nigel Patch</strong><small>50 drawings, paintings, and objects.</small></span>
+          </a>
+          <a class="creative-card" href="geometric-sculptures.html">
+            <img src="assets/geometric-sculptures/sacred-hands-front.webp" width="1320" height="998" loading="lazy" alt="Gold-toned palms frame a hollow Merkaba.">
+            <span><span class="label">Sculpture designs</span><strong>Geometric Sculptures</strong><small><i>Sacred Hands</i> and <i>The Table of Lesbos</i>.</small></span>
+          </a>
+          <a class="creative-card" href="penthouse-collection.html">
+            <img src="assets/penthouse-collection/room-ascension-series.webp" width="1536" height="1024" loading="lazy" alt="Four paintings from the Ascension Series shown together along a corridor.">
+            <span><span class="label">The Penthouse Collection · Private sale</span><strong>Electric Saints &amp; Modern Mythologies</strong><small>Eight paintings by four artists, curated by Patch as one collection.</small></span>
+          </a>
+          <a class="creative-card" id="clothing-line" href="soverae-avoerelle.html">
+            <img src="assets/soverae-avoerelle/brand-artwork.webp" width="960" height="1280" loading="lazy" alt="A gold-haloed portrait with a spiral of color between two hands.">
+            <span><span class="label">Clothing line in development</span><strong>Soveræ Avœrelle</strong><small>Pronounced <i>SAW-ver-ay · au vour ell’le</i>.</small></span>
+          </a>
+          <a class="creative-card" href="publication-gallery.html">
+            <img src="assets/publications/grammar.webp" width="601" height="850" loading="lazy" alt="Front cover of The Grammar of Emergence.">
+            <span><span class="label">Publication Gallery</span><strong>Published books &amp; citations</strong><small>Seven books, with reading links and edition details.</small></span>
+          </a>
+          <a class="creative-card" href="the-things-we-need.html">
+            <img src="assets/creative-practice/novel-cover-draft.webp" width="736" height="1040" loading="lazy" decoding="async" alt="Draft cover of The Things We Need, with red knitting on a parcel beside a lit doorway.">
+            <span><span class="label">Fiction</span><strong>The Things We Need</strong><small>Science-fiction novel · Editing for publication.</small></span>
+          </a>
+          <a class="creative-card" href="symphony.html">
+            <img src="assets/creative-practice/symphony-instrument-bloom.webp" width="880" height="880" loading="lazy" decoding="async" alt="A cello neck, bassoon, harp, flute, brass bell, and drum grow from a marbled blue-and-amber form.">
+            <span><span class="label">Music</span><strong>Nigelæn Symphony Project</strong><small>Orchestra, electronics, and solo soprano · In development.</small></span>
+          </a>
+          <a class="creative-card" href="study-library.html">
+            <img src="assets/creative-practice/study-library.webp" width="880" height="880" loading="lazy" decoding="async" alt="The pages of an open book form an eye around a blue globe as a hand draws an orbit in the margin.">
+            <span><span class="label">Independent learning</span><strong>Study Library</strong><small>Study questions, selected guides, and public readings.</small></span>
+          </a>
         </div>
-      </section>
-      <section class="section" id="about">
-        <p class="label">About &amp; timeline</p>
-        <h2>
-          <a href="about-timeline.html"
-            >A developing<br /><em>independent institute.</em></a
-          >
-        </h2>
-        <div class="timeline">
-          <article>
-            <b>Early foundation</b>
-            <p>
-              Early software experiments establish an interest in computational
-              organization, constraints, and long-horizon research questions.
-            </p>
-          </article>
-          <article>
-            <b>Research expansion</b>
-            <p>
-              Parallel programs emerge in theoretical physics, relational
-              mathematics, cognitive systems, invention design, and technology
-              atlases.
-            </p>
-          </article>
-          <article>
-            <b>Implementation turn</b>
-            <p>
-              Prismæon moves from architecture through FPGA-backed work;
-              publishing and notation infrastructure become part of the research
-              process.
-            </p>
-          </article>
-          <article>
-            <b>Current direction</b>
-            <p>
-              Develop public scholarship and carefully bounded documentation
-              while preserving confidential research, IP, and implementations.
-            </p>
-          </article>
-        </div>
-        <p>
-          <a class="text-link" href="about-timeline.html"
-            >Read the selected public record</a
-          >
-        </p>
       </section>
     </main>
-    <footer>
+    <footer id="contact">
       <p class="brand">
         <b>N</b><span>NIGELÆN<br />RESEARCH</span>
       </p>
-      <p>
-        Independent research across mathematics, computation, physics,
-        intelligence &amp; systems design.
-      </p>
+      <address>
+        <strong>Research and collaboration inquiries</strong><br>
+        <a href="mailto:nigel@prismaeon.com">nigel@prismaeon.com</a><br>
+        <a href="https://orcid.org/0009-0003-1812-0895">Nigel Patch on ORCID</a>
+      </address>
       <p class="fine">
         © 2026 Nigel Patch. Status labels describe documentation maturity, not
         endorsement or validation.

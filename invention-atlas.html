@@ -8,6 +8,14 @@
       content="The public, protected-facing overview of Nigel Patch's Invention Atlas: broad technology families, research direction, and disclosure boundaries."
     />
     <title>Invention Atlas — Nigelæn Research</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nigelæn Research">
+  <meta property="og:title" content="Invention Atlas — Nigelæn Research">
+  <meta property="og:description" content="The public, protected-facing overview of Nigel Patch&#x27;s Invention Atlas: broad technology families, research direction, and disclosure boundaries.">
+  <meta property="og:image" content="https://trillionheir222.github.io/nigelaen-research/assets/nigel-patch-portfolio.jpg">
+  <meta property="og:image:alt" content="Nigel Patch, independent research and creative practice, alongside his portrait.">
+  <meta name="twitter:card" content="summary_large_image">
+
     <style>
       :root {
         --ink: #17201e;
@@ -330,9 +338,7 @@
         font: 10px/1.5 var(--mono);
       }
       @media (max-width: 760px) {
-        nav {
-          display: none;
-        }
+        
         .hero {
           min-height: 650px;
         }
@@ -344,6 +350,7 @@
         .heading {
           display: block;
         }
+        .heading h2 { overflow-wrap: anywhere; }
         .heading > p {
           margin-top: 25px;
         }
@@ -355,11 +362,12 @@
           grid-template-columns: 1fr;
         }
         .ladder {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
         }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="assets/portfolio-navigation.css">
+</head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="head">
@@ -623,4 +631,3 @@
     </footer>
   </body>
 </html>
-

@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Exosoma is Nigel Patch’s independent work in external cybernetics, studying interactions between wearables and other devices.">
   <title>EΞOMA (Exosoma) · Nigelæn Research</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nigelæn Research">
+  <meta property="og:title" content="EΞOMA (Exosoma) · Nigelæn Research">
+  <meta property="og:description" content="Exosoma is Nigel Patch’s independent work in external cybernetics, studying interactions between wearables and other devices.">
+  <meta property="og:image" content="https://trillionheir222.github.io/nigelaen-research/assets/nigel-patch-portfolio.jpg">
+  <meta property="og:image:alt" content="Nigel Patch, independent research and creative practice, alongside his portrait.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <style>
     :root {color-scheme: light; --paper: #f7f5f1; --ink: #211f29; --purple: #453087; --line: #c7c2cb}
     * {box-sizing: border-box}
@@ -38,6 +46,7 @@
     .audio-note:empty {display:none}
     .signature {margin:0; width:100%; max-width:38rem; justify-self:center}
     .companion {margin:1.4rem 0 0; width:min(13.1rem,50%)}
+    .signature .mark {border:0}
     .mark {width:100%;height:auto;aspect-ratio:19/16;object-fit:contain;display:block;border:1px solid var(--line)}
     figcaption {margin-top:.45rem;font:.82rem/1.4 "Courier New",monospace}
     .naming {border-top:1px solid var(--line)}
@@ -57,10 +66,12 @@
       .signature {max-width:32rem}
     }
   </style>
+  <link rel="stylesheet" href="assets/portfolio-navigation.css">
 </head>
 <body>
+  <a class="skip-to-main" href="#main">Skip to content</a>
   <header><div class="wrap bar"><a class="brand" href="index.html">Nigelæn Research</a><nav aria-label="Portfolio"><a href="index.html#programs">Research index</a><a href="research-release-board.html">Release board</a></nav></div></header>
-  <main>
+  <main id="main" tabindex="-1">
     <section class="wrap identity" aria-labelledby="name">
       <div>
         <p class="label">Independent external cybernetics</p>
@@ -74,9 +85,10 @@
         <p class="motto">The body beyond the body.</p>
         <p class="lead">Exosoma is Nigel Patch’s research into how people use devices worn on the body to work with the computers around them.</p>
         <p>The formal name, <em>Exosoma</em>, brings together <em>exo</em>, meaning “outside,” and <em>soma</em>, meaning “body.” Patch uses it for a simple idea. A device on your body can let you notice something happening elsewhere and act on it from where you stand.</p>
+        <p id="earlier-projects">Patch plans to revisit two of his earlier projects, <strong>Polymote</strong> and <strong>Axon</strong>, and explore how they could work together under EΞOMA.</p>
       </div>
       <figure class="signature">
-          <img class="mark" src="assets/exosoma/calligraphic-xs.webp" width="608" height="512" alt="Fluid purple X and S joined into one sweeping mark on a light field.">
+          <img class="mark" src="assets/exosoma/calligraphic-xs-transparent.webp" width="608" height="512" alt="Purple X and S joined into one sweeping mark.">
           <figcaption>Calligraphic form</figcaption>
         </figure>
     </section>

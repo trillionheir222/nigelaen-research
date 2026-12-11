@@ -8,6 +8,14 @@
       content="Public documentation and disclosure map for Nigelæn Research."
     />
     <title>Research Release Board — Nigelæn Research</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nigelæn Research">
+  <meta property="og:title" content="Research Release Board — Nigelæn Research">
+  <meta property="og:description" content="Public documentation and disclosure map for Nigelæn Research.">
+  <meta property="og:image" content="https://trillionheir222.github.io/nigelaen-research/assets/nigel-patch-portfolio.jpg">
+  <meta property="og:image:alt" content="Nigel Patch, independent research and creative practice, alongside his portrait.">
+  <meta name="twitter:card" content="summary_large_image">
+
     <style>
       :root {
         --ink: #17201e;
@@ -251,9 +259,7 @@
         font: 12px var(--mono);
       }
       @media (max-width: 820px) {
-        nav {
-          display: none;
-        }
+        
         .intro,
         .row {
           grid-template-columns: 1fr;
@@ -273,8 +279,10 @@
         }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="assets/portfolio-navigation.css">
+</head>
   <body>
+  <a class="skip-to-main" href="#main">Skip to content</a>
     <header class="head">
       <a class="brand" href="index.html"><b>N</b>NIGELÆN<br />RESEARCH</a>
       <nav>
@@ -283,7 +291,7 @@
         ><a href="https://orcid.org/0009-0003-1812-0895">ORCID</a>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="inner">
           <p class="label">Public documentation map</p>
@@ -635,23 +643,16 @@
           </article>
           <article class="row">
             <div>
-              <span class="tag planned">Curated release</span>
-              <h3>Creative &amp; Educational Practice</h3>
-              <p>
-                Public-ready writing, visual work, composition, publishing
-                practice, and learning materials.
-              </p>
+              <span class="tag research">Portfolio guide</span>
+              <h3><a href="creative-educational-practice.html">Creative &amp; Educational Practice</a></h3>
+              <p>Artwork, curation, design, fiction, music, and independent study.</p>
             </div>
             <div>
-              <p>
-                A selective hub—not a catch-all archive—will frame creative work
-                alongside research without overstating unfinished projects or
-                presenting study materials as original scholarship.
-              </p>
+              <p>The guide brings seven projects together across art, design, fiction, music, and independent study.</p>
             </div>
             <div class="status-cell">
-              <i class="marker next" aria-hidden="true"></i
-              ><span class="status">Planned</span>
+              <i class="marker active" aria-hidden="true"></i
+              ><span class="status">Ready for review</span>
             </div>
           </article>
           <article class="row">
@@ -790,7 +791,7 @@
           <h2>Documentation follows readiness, not pressure.</h2>
           <p>
             The <a href="publication-gallery.html">Publication Gallery</a> brings the seven books together.
-            A Creative &amp; Educational Practice hub is planned for the artwork, fiction, music, and study materials.
+            The <a href="creative-educational-practice.html">Creative &amp; Educational Practice</a> guide is ready for review.
           </p>
           <p><a href="index.html">Return to the Research Archive</a></p>
         </div>
