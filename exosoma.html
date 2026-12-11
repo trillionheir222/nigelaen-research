@@ -60,6 +60,9 @@
     .study p:first-child {margin-top: 0}
     .study p:last-child {margin-bottom: 0}
     .observation {font: clamp(1.38rem,2.4vw,1.85rem)/1.28 Georgia, serif; border-left: 3px solid var(--purple); padding-left: .9rem}
+    .genii-studies {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0 0}
+    .genii-studies figure {margin:0}
+    .genii-studies img {display:block;width:100%;height:auto}
     @media(max-width: 690px) {
       .identity, .study .wrap, .naming .wrap {grid-template-columns: 1fr}
       .identity {gap: 1.2rem}
@@ -85,7 +88,7 @@
         <p class="motto">The body beyond the body.</p>
         <p class="lead">Exosoma is Nigel Patch’s research into how people use devices worn on the body to work with the computers around them.</p>
         <p>The formal name, <em>Exosoma</em>, brings together <em>exo</em>, meaning “outside,” and <em>soma</em>, meaning “body.” Patch uses it for a simple idea. A device on your body can let you notice something happening elsewhere and act on it from where you stand.</p>
-        <p id="earlier-projects">Patch plans to revisit two of his earlier projects, <strong>Polymote</strong> and <strong>Axon</strong>, and explore how they could work together under EΞOMA.</p>
+        <p id="earlier-projects">Patch plans to revisit two of his earlier projects, <strong>Polymote</strong> and <strong>Axon</strong>, and explore how they could work together under EΞOMA. His <a href="#genii">Genii tablet interface</a> grew out of the Axon work.</p>
       </div>
       <figure class="signature">
           <img class="mark" src="assets/exosoma/calligraphic-xs-transparent.webp" width="608" height="512" alt="Purple X and S joined into one sweeping mark.">
@@ -130,6 +133,19 @@
           <p>Patch put four tasks into the glasses’ built-in QuickNote feature and adjusted the angle at which the right display came on. He could read one task at a time. To compare it with the next one, he had to move to another note.</p>
           <p>After using the notes while he worked, he wanted all four tasks to stay visible together. That persistent checklist was his design takeaway from the trial.</p>
           <p class="connection">Patch develops Exosoma’s wearable designs privately. He sees this independent work as a potential counterpart to <a href="asep.html">ASEP</a>, where its findings may inform future research.</p>
+        </div>
+      </div>
+    </section>
+    <section class="study" id="genii" aria-labelledby="genii-title">
+      <div class="wrap">
+        <div><p class="label">Earlier interface work</p><h2 id="genii-title">Genii</h2></div>
+        <div>
+          <p class="lead">Patch designed Genii as a tablet interface for Axon. A person could type a note, choose where it belonged, and send it to their computer. The design used a figure emerging from a lamp to show that the request had been acknowledged.</p>
+          <p>The distinction mattered at the point of use. Choosing a destination expressed the person’s intent. Seeing a response from the interface let them check what happened next. Patch explored how a change in gesture, color, or symbol could make that response recognizable at a glance.</p>
+          <div class="genii-studies">
+            <figure><a href="assets/exosoma/genii-figure-study.webp" aria-label="Open the Genii figure study"><img src="assets/exosoma/genii-figure-study.webp" width="440" height="516" loading="lazy" alt="A six-armed blue figure with open hands rises from a gold lamp."></a><figcaption>Character study with open hands.</figcaption></figure>
+            <figure><a href="assets/exosoma/genii-symbol-study.webp" aria-label="Open the Genii symbol study"><img src="assets/exosoma/genii-symbol-study.webp" width="440" height="516" loading="lazy" alt="The blue figure holds luminous symbols, including a helix and a faceted blue shape."></a><figcaption>Symbol study for the same figure. Both are AI-assisted design images.</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
